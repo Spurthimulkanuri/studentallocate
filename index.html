@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Allocation Lookup</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f8f9fa; }
+        h1 { color: #333; }
+        form { margin-bottom: 20px; }
+        input[type="text"] { padding: 8px; width: 250px; }
+        button { padding: 8px 15px; background: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        table { border-collapse: collapse; width: 100%; max-width: 700px; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        .not-found { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Student Allocation Lookup</h1>
+
+    <form method="post">
+        <label>Enter UniqueID:</label>
+        <input type="text" name="uniqueid" required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if student_data %}
+        <h2>Student Details</h2>
+        <table>
+            <tr><th>UniqueID</th><td>{{ student_data.UniqueID }}</td></tr>
+            <tr><th>Name</th><td>{{ student_data.Name }}</td></tr>
+            <tr><th>Gender</th><td>{{ student_data.Gender }}</td></tr>
+            <tr><th>Caste</th><td>{{ student_data.Caste }}</td></tr>
+            <tr><th>Rank</th><td>{{ student_data.Rank }}</td></tr>
+            <tr><th>CollegeID</th><td>{{ student_data.CollegeID if student_data.CollegeID else "Not Allocated" }}</td></tr>
+            <tr><th>Institution</th><td>{{ student_data.Institution if student_data.Institution else "Not Allocated" }}</td></tr>
+            <tr><th>PrefNumber</th><td>{{ student_data.PrefNumber }}</td></tr>
+        </table>
+    {% elif not_found %}
+        <p class="not-found">❌ No record found for the entered UniqueID.</p>
+    {% endif %}
+</body>
+</html>
+
